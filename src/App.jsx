@@ -1,13 +1,19 @@
-import React, { useState } from 'react'
+import React, { useReducer, useState } from 'react'
 
 const App = () => {
-  //useState Hoook
-  const [count, setCount] = useState(0);
+  // //useState Hoook
+  // const [count, setCount] = useState(0);
 
-  const handleClick = ()=> {
-    setCount(count+1)
-  }
+  //Use Reducer Function
+  const reducer = () => {
+    const [state, dispatch] = useReducer(reducer, 0);
+    const handleClick = ()=> {
 
+      dispatch({
+        type:'INC'
+      })
+    }
+  ]
   return (
     <>
     <h1>Count :{count}</h1>
