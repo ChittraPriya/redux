@@ -1,38 +1,21 @@
-import React, { useReducer, useState } from 'react'
+import React, { createContext, useReducer } from 'react'
+import Child from './components/Child';
 
-//create  Reducer Function
+ export const CountContext = createContext();
+
 const reducer = (state, action) => {
-  //If Case
-  if (action.type == "INC") {
+  if(action.type === 'INC'){
     return state + 1;
-  }
-  return state;
-  // Switch case
-  // switch (action.type) {
-  //   case 'INC' :
-  //     state = state + 1;
-  //     break;
-  // }
- // return state;
-}
-  //UseReducer Hook for state management
-   const App = () => {
-
-  // //useState Hook
-  // const [count, setCount] = useState(0);
-  const [count, dispatch] = useReducer(reducer, 0);
-
-    const handleClick = ()=> {
-      dispatch({
-        type:'INC'
-      })
     }
-  return (
-    <>
-    <h1>Count :{count}</h1>
+    return state;
+}
 
-    <button onClick={handleClick}>Increase</button>
-    </>
+const App = () => {
+  const [count, dispatch] = useReducer(reducer,2);
+  return (
+    <CountContext.Provider value={{count, dispatch}}>
+      <Child />
+    </CountContext.Provider>
   )
 }
 
